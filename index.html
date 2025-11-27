@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+:root {
+  --bg: #ffffff;
+  --text: #000000;
+  --card: #f4f4f4;
+  --btn: #007bde;
+  --btn-text: #ffffff;
+}
+
+.dark-mode {
+  --bg: #121212;
+  --text: #ffffff;
+  --card: #1e1e1e;
+  --btn: #4dabf7;
+  --btn-text: #000000;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  font-family: Arial, sans-serif;
+  transition: 0.3s;
+}
+
+/* Theme toggle button (top-left) */
+.theme-toggle {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1100; /* above nav */
+  background: var(--card);
+  color: var(--text);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  cursor: pointer;
+  transition: transform .12s ease, background .2s ease, color .2s ease;
+}
+.theme-toggle:hover { transform: translateY(-2px) scale(1.03); }
+.theme-toggle:focus { outline: 3px solid rgba(0,123,255,0.18); }
+.theme-toggle i { font-size: 18px; }
+
+/* ========== NEW NAVBAR MERGED ========== */
+nav {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  padding: 18px 0;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  z-index: 999;
+}
+
+nav h1 {
+  position: absolute;
+  left: 20px;
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--text);
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: 0.3s ease;
+}
+
+nav a i {
+  font-size: 22px;
+  animation: floatIcon 3s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+nav a:hover {
+  color: #0073ff;
+  transform: scale(1.12);
+}
+nav a:hover i { color: #0073ff; }
+
+/* Home Hero */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 40px;
+  background: var(--card);
+}
+
+.btn {
+  background: var(--btn);
+  color: var(--btn-text);
+  padding: 12px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  margin-right: 15px;
+  display: inline-block;
+  transition: 0.3s;
+}
+.btn:hover { transform: scale(1.05); }
+
+.profile-img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Sections */
+section {
+  padding: 40px;
+  background: var(--card);
+  margin: 20px;
+  border-radius: 10px;
+}
+
+/* Project Cards */
+.project-card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+  transition: 0.3s;
+}
+.project-card:hover {
+  transform: translateY(-5px) scale(1.03);
+}
+
+/* Skill Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+.skill-card {
+  background: var(--card);
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: bold;
+  box-shadow: 0 3px 8px rgba(0,0,0,.1);
+  transition: .3s;
+}
+.skill-card:hover { transform: scale(1.05); }
+
+/* Certifications */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.cert-card {
+  background: var(--btn);
+  color: var(--btn-text);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+.cert-card:hover { transform: scale(1.05); }
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 20px;
+  border-left: 3px solid var(--btn);
+}
+.timeline-item {
+  margin-bottom: 30px;
+  position: relative;
+}
+.timeline-dot {
+  width: 15px;
+  height: 15px;
+  background: var(--btn);
+  border-radius: 50%;
+  position: absolute;
+  left: -9px;
+  top: 5px;
+}
+.timeline-content {
+  background: var(--card);
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0,0,0,.1);
+  animation: fadeIn .6s;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Home clickable cards */
+.home-card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+.home-card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: 0 3px 10px rgba(0,0,0,.1);
+  transition: .3s;
+}
+.home-card:hover {
+  transform: translateY(-5px) scale(1.05);
+  background: var(--btn);
+  color: var(--btn-text);
+}
+
+footer {
+  padding: 20px;
+  background: var(--card);
+  text-align: center;
+  margin-top: 40px;
+}
+</style>
+</head>
+
+
+<body>
+
+  <!-- Theme toggle (top-left) -->
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme" onclick="toggleMode()">
+    <i class="fas fa-sun"></i>
+  </button>
+
+<!-- TOP NAV -->
+<nav>
+  <h1>MY PORTFOLIO</h1>
+  <a href="#home"><i class="fas fa-house"></i>Home</a>
+  <a href="#about"><i class="fas fa-user"></i>About</a>
+  <a href="#projects"><i class="fas fa-code"></i>Projects</a>
+  <a href="#contact"><i class="fas fa-envelope"></i>Contact</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <h2>Karnati Giridhar Reddy</h2>
+    <p>Python Developer | Cloud & AI Enthusiast</p>
+
+    <br>
+    <a href="https://www.linkedin.com/in/karnati-giridhar/" class="btn">LinkedIn</a>
+    <a href="https://github.com/kgdreddy" class="btn">github</a>
+    <a href="GIRIDHAR.pdf" class="btn" download>Resume</a>
+  </div>
+
+    <img src="PHOTO1.jpg" class="profile-img" alt="Profile photo"
+      onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22 viewBox=%220 0 160 160%22><rect width=%22160%22 height=%22160%22 fill=%22%23f4f4f4%22/><text x=%2280%22 y=%2286%22 font-size=%2224%22 font-family=%22Arial%22 fill=%22%23000%22 text-anchor=%22middle%22>PHOTO</text></svg>'"/>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+ <p> I am a dedicated Computer Science Engineering graduate passionate about building scalable, user‑friendly, and impactful software solutions. With hands‑on experience in Python, AI/ML, cloud services (AWS), and frontend development, I enjoy transforming complex problems into clean, efficient, and intuitive applications. My internship at ECIL strengthened my technical foundation, enhanced my understanding of software development cycles, and enabled me to collaborate effectively in fast‑paced environments. </p> <p> I am continuously expanding my expertise in cloud computing, automation, and AI-driven systems. I strongly believe in writing clean code, learning by doing, and contributing to meaningful projects that create real-world impact. My goal is to work in a challenging engineering role where I can grow, innovate, and deliver value to users and organizations. </p></section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+
+  <div class="project-card">
+    <h3><i class="fas fa-robot"></i> AI Virtual Web Assistant</h3>
+    <p>AI-powered assistant with NLP, real-time responses and modular architecture for scalable features.</p>
+  </div>
+
+  <div class="project-card">
+    <h3><i class="fas fa-microphone"></i> Priya Hindi Voice Chatbot</h3>
+    <p>Voice-enabled Hindi chatbot using DeepSpeech + LLM, built for accessibility and user convenience.</p>
+  </div>
+
+  <div class="project-card">
+    <h3><i class="fas fa-chart-line"></i> Secure Auth + Data Visualization Dashboard</h3>
+    <p>JWT authentication + interactive analytics dashboard using Streamlit.</p>
+  </div>
+
+  <div class="project-card">
+    <h3><i class="fas fa-fire"></i> Blaze Bureau – Fire Management System</h3>
+    <p>ML-powered fire alert + response management system with predictive analysis.</p>
+  </div>
+
+  <a class="btn" href="https://github.com/kgdreddy" target="_blank">View All Projects</a>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card"> HTML</div>
+    <div class="skill-card"> CSS</div>
+    <div class="skill-card"> sql</div>
+    <div class="skill-card"> AWS</div>
+    <div class="skill-card"> Python</div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <h2>Certifications</h2>
+  <div class="cert-grid">
+    <a class="cert-card" href="PYTHON.pdf" target="_blank">Python Certification</a>
+    <a class="cert-card" href="EC2.pdf" target="_blank">AWS-EC2</a>
+    <a class="cert-card" href="linux.pdf" target="_blank">Linux</a>
+    <a class="cert-card" href="certificate4.pdf" target="_blank">SQL</a>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <h2>Experience Timeline</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3>Software Intern – ECIL</h3>
+        <span>Mar 2024 – Jun 2024</span>
+        <p>Worked on automation, debugging and backend logic optimization.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CAREER HIGHLIGHTS -->
+<section id="highlights">
+  <h2>Career Highlights</h2>
+  <ul>
+    <li> Completed internship at ECIL with hands-on backend and automation experience.</li>
+    <li> Built AI-powered applications, dashboards, and chatbots.</li>
+    <li> Strong cloud fundamentals (AWS EC2, S3, IAM, VPC).</li>
+    <li> Experience in full-stack apps with secure authentication.</li>
+    <li> Active participant in hackathons, events, and learning programs.</li>
+  </ul>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: karnatigiridharreddy2003@gmail.com</p>
+  <p>Phone: 9381067116</p>
+  <p>GitHub: github.com/kgdreddy</p>
+  <p>LinkedIn: linkedin.com/in/karnati-giridhar</p>
+
+  <a class="btn" href="mailto:karnatigiridharreddy2003@gmail.com">Send Email</a>
+</section>
+
+<footer>
+  © 2025 My Portfolio — All Rights Reserved
+</footer>
+
+<script>
+// Toggle dark mode and persist choice in localStorage
+function setTheme(isDark) {
+  if (isDark) document.body.classList.add('dark-mode');
+  else document.body.classList.remove('dark-mode');
+  // update toggle icon
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+}
+
+function toggleMode() {
+  const isDark = !document.body.classList.contains('dark-mode');
+  setTheme(isDark);
+  try { localStorage.setItem('theme-dark', isDark ? '1' : '0'); } catch(e) { /* ignore if storage blocked */ }
+}
+
+// Initialize theme on page load using saved preference or system preference
+(function initTheme(){
+  let pref = null;
+  try { pref = localStorage.getItem('theme-dark'); } catch(e) { pref = null; }
+  if (pref === '1') setTheme(true);
+  else if (pref === '0') setTheme(false);
+  else {
+    // no saved pref, use OS preference
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(prefersDark);
+  }
+})();
+</script>
+
+</body>
+</html>
+
+
